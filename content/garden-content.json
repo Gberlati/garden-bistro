@@ -1,0 +1,78 @@
+{
+  "updatedAt": "2026-07-05T03:55:57.939Z",
+  "settings": {
+    "brandName": "Garden Bistrô Vegano",
+    "shortName": "Garden Bistrô",
+    "whatsappPhone": "5548991647142",
+    "instagramHandle": "garden.bistro.sitio",
+    "address": "R. 2150, 332 - Centro, Balneário Piçarras - SC, 88380-000",
+    "regularHours": "Terça a sábado · 12h às 14h30",
+    "lunchPrice": 40,
+    "lemonadePrice": 43,
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Garden%20bistr%C3%B4%20vegano&query_place_id=ChIJzZnu7W_V2JQRBJ3x8InMZ_w",
+    "googleMapsEmbed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3562.7848105099765!2d-48.68390352402288!3d-26.751242286477545!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94d8d56fedee99cd%3A0xfc67cc89f0f19d04!2sGarden%20bistr%C3%B4%20vegano!5e0!3m2!1ses!2sar!4v1783220042883!5m2!1ses!2sar",
+    "seoTitle": "Garden Bistrô Vegano | Balneário Piçarras",
+    "seoDescription": "Bistrô vegano com prato do dia no almoço: R$40, ou R$43 com limonada. Reservas pelo WhatsApp em Balneário Piçarras.",
+    "englishEnabled": false
+  },
+  "operation": {
+    "status": "open",
+    "noticeType": "normal",
+    "noticeText": "Quando a cozinha não abre ou muda a operação, o aviso sai hoje pelos stories do Instagram.",
+    "noticePublic": true
+  },
+  "dailyMenu": {
+    "serviceDate": "2026-07-05",
+    "title": "Prato do dia",
+    "description": "Bife de proteína de soja e lentilha germinada grelhado, finalizado com chimichurri caseiro. Arroz salteado com legumes, feijão carioca com especiarias, farofa caseira e saladinha com gergelim tostado.",
+    "imageUrl": "",
+    "imageAlt": "Prato do dia do Garden Bistrô",
+    "price": 40,
+    "lemonadePrice": 43,
+    "serviceStart": "12:00",
+    "serviceEnd": "14:30",
+    "deliveryStatus": "consult",
+    "publicationStatus": "published"
+  },
+  "offerings": {
+    "frozen": {
+      "enabled": true,
+      "availability": "consult",
+      "title": "Congelados veganos",
+      "body": "Opções para ter comida vegetal pronta em casa, conforme disponibilidade da cozinha.",
+      "whatsappMessage": "Olá, Garden! Quero consultar a lista de congelados veganos disponíveis."
+    },
+    "sandwiches": {
+      "enabled": true,
+      "availability": "events",
+      "title": "Sandubas veganos",
+      "body": "Pães, hambúrgueres e recheios autorais para experiências especiais.",
+      "whatsappMessage": "Olá, Garden! Vim pelo site e gostaria de falar com vocês."
+    },
+    "special": {
+      "enabled": true,
+      "availability": "order",
+      "title": "Pedidos especiais",
+      "body": "Fale com a cozinha para combinar produções, eventos pequenos ou refeições para grupos.",
+      "whatsappMessage": "Olá, Garden! Vim pelo site e gostaria de falar com vocês."
+    }
+  },
+  "events": [
+    {
+      "id": "chef-dinners",
+      "enabled": true,
+      "kicker": "Experiência Garden",
+      "title": "Jantar degustação em passos",
+      "description": "Menu vegetal autoral para noites especiais, encontros privados e celebrações.",
+      "whatsappMessage": "Olá, Garden! Quero saber mais sobre eventos com o chef."
+    },
+    {
+      "id": "retreats",
+      "enabled": true,
+      "kicker": "Parcerias",
+      "title": "Retiros, práticas e vivências",
+      "description": "Gastronomia como parte de experiências de bem-estar, arte, música e natureza.",
+      "whatsappMessage": "Olá, Garden! Quero saber mais sobre eventos com o chef."
+    }
+  ]
+}

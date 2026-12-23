@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Garden Backoffice</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="../assets/images/garden-logo.jpg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="../vendor/lucide.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell" data-admin-shell>
+      <header class="topbar">
+        <a class="brand" href="../" target="_blank" rel="noopener">
+          <img src="../assets/images/garden-logo.jpg" alt="" />
+          <span>Garden Backoffice</span>
+        </a>
+        <nav class="top-actions">
+          <a class="icon-link" href="../" target="_blank" rel="noopener" aria-label="Ver site">
+            <i data-lucide="external-link"></i>
+          </a>
+          <button class="icon-button" type="button" data-logout aria-label="Sair">
+            <i data-lucide="log-out"></i>
+          </button>
+        </nav>
+      </header>
+
+      <main class="admin-grid">
+        <section class="panel today-panel" aria-labelledby="today-title">
+          <div>
+            <p class="eyebrow">Hoje</p>
+            <h1 id="today-title">Operação do almoço</h1>
+            <p class="muted" data-last-updated>Carregando conteúdo...</p>
+          </div>
+
+          <div class="status-control" aria-label="Estado de atendimento">
+            <button type="button" data-status-button="open">
+              <i data-lucide="door-open"></i>
+              Aberto
+            </button>
+            <button type="button" data-status-button="closed">
+              <i data-lucide="door-closed"></i>
+              Fechado
+            </button>
+            <button type="button" data-status-button="consult">
+              <i data-lucide="message-circle-question"></i>
+              Consultar
+            </button>
+          </div>
+
+          <div class="today-summary">
+            <div>
+              <span>Prato</span>
+              <strong data-summary-title>Prato do dia</strong>
+            </div>
+            <div>
+              <span>Valores</span>
+              <strong data-summary-price>R$40 · R$43 com limonada</strong>
+            </div>
+            <div>
+              <span>Horário</span>
+              <strong data-summary-hours>12:00 às 14:30</strong>
+            </div>
+          </div>
+        </section>
+
+        <form class="panel editor-panel" data-content-form>
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Prato do dia</p>
+              <h2>Publicação</h2>
+            </div>
+            <button class="button ghost" type="button" data-duplicate-today>
+              <i data-lucide="copy-plus"></i>
+              Usar hoje
+            </button>
+          </div>
+
+          <div class="form-grid">
+            <label>
+              Data
+              <input name="serviceDate" type="date" required />
+            </label>
+            <label>
+              Estado do prato
+              <select name="publicationStatus">
+                <option value="published">Publicado</option>
+                <option value="draft">Rascunho</option>
+                <option value="soldout">Esgotado</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            Título
+            <input name="title" type="text" required maxlength="90" />
+          </label>
+
+          <label>
+            Descrição
+            <textarea name="description" rows="7" required></textarea>
+          </label>
+
+          <details class="settings-box">
+            <summary>
+              <i data-lucide="sliders-horizontal"></i>
+              Preço, horário e entrega
+            </summary>
+            <div class="form-grid">
+              <label>
+                Almoço
+                <input name="price" type="number" min="0" step="1" required />
+              </label>
+              <label>
+                Com limonada
+                <input name="lemonadePrice" type="number" min="0" step="1" required />
+              </label>
+              <label>
+                Início
+                <input name="serviceStart" type="time" required />
+              </label>
+              <label>
+                Fim
+                <input name="serviceEnd" type="time" required />
+              </label>
+            </div>
+            <label>
+              Entrega
+              <select name="deliveryStatus">
+                <option value="consult">Consultar</option>
+                <option value="available">Disponível</option>
+                <option value="unavailable">Indisponível</option>
+              </select>
+            </label>
+          </details>
+
+          <div class="upload-row">
+            <div>
+              <p class="field-title">Foto opcional</p>
+              <p class="muted">JPG, PNG ou WebP.</p>
+            </div>
+            <label class="button secondary file-button">
+              <i data-lucide="image-plus"></i>
+              Escolher
+              <input name="photo" type="file" accept="image/png,image/jpeg,image/webp" data-photo-input />
+            </label>
+          </div>
+          <figure class="photo-preview" data-photo-preview hidden>
+            <img alt="" data-photo-preview-image />
+            <button class="icon-button" type="button" data-remove-photo aria-label="Remover foto">
+              <i data-lucide="trash-2"></i>
+            </button>
+          </figure>
+
+          <div class="panel-heading notice-heading">
+            <div>
+              <p class="eyebrow">Aviso</p>
+              <h2>Funcionamento</h2>
+            </div>
+            <label class="switch">
+              <input name="noticePublic" type="checkbox" />
+              <span>Mostrar</span>
+            </label>
+          </div>
+
+          <div class="form-grid">
+            <label>
+              Tipo
+              <select name="noticeType">
+                <option value="normal">Normal</option>
+                <option value="closed">Fechado</option>
+                <option value="special-hours">Horário especial</option>
+                <option value="delivery">Entrega limitada</option>
+                <option value="event">Evento</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            Texto do aviso
+            <textarea name="noticeText" rows="4"></textarea>
+          </label>
+
+          <details class="settings-box">
+            <summary>
+              <i data-lucide="settings-2"></i>
+              Ajustes básicos
+            </summary>
+            <div class="form-grid">
+              <label>
+                WhatsApp
+                <input name="whatsappPhone" type="tel" />
+              </label>
+              <label>
+                Instagram
+                <input name="instagramHandle" type="text" />
+              </label>
+            </div>
+            <label>
+              Endereço
+              <input name="address" type="text" />
+            </label>
+            <label>
+              Horário regular
+              <input name="regularHours" type="text" />
+            </label>
+          </details>
+
+          <div class="save-bar">
+            <button class="button ghost" type="button" data-save-draft>
+              <i data-lucide="file-pen-line"></i>
+              Rascunho
+            </button>
+            <button class="button primary" type="submit">
+              <i data-lucide="send"></i>
+              Publicar agora
+            </button>
+          </div>
+        </form>
+
+        <aside class="panel preview-panel" aria-labelledby="preview-title">
+          <p class="eyebrow">Preview</p>
+          <h2 id="preview-title" data-preview-title>Prato do dia</h2>
+          <p class="preview-status" data-preview-status>Consultar atendimento</p>
+          <p data-preview-description></p>
+          <div class="preview-price">
+            <strong data-preview-price>R$40</strong>
+            <span data-preview-lemonade>R$43 com limonada</span>
+          </div>
+          <img class="preview-image" data-preview-image alt="" hidden />
+          <div class="whatsapp-preview">
+            <span>Mensagem WhatsApp</span>
+            <p data-whatsapp-preview></p>
+            <button class="button secondary" type="button" data-copy-whatsapp>
+              <i data-lucide="copy"></i>
+              Copiar
+            </button>
+          </div>
+        </aside>
+      </main>
+
+      <div class="toast" data-toast hidden></div>
+    </div>
+  </body>
+</html>
