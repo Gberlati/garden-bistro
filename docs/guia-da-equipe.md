@@ -12,6 +12,8 @@
 3. Abra o link do **pull request** (PR), que é a proposta de alteração. Confira o resumo e a aba **Files changed**. Espere o check **Verificar site** ficar verde. Se algo sair diferente do pedido, peça um ajuste no mesmo PR.
 4. Se estiver tudo certo, use **Squash and merge**. Ao receber a mudança na branch `main`, o Cloudflare Workers Builds publica o site. Em **Workers & Pages → garden-bistro → Builds**, espere o build terminar com sucesso e confira a página pública no celular.
 
+Se um build falhar, abra o log em **Builds** e compartilhe com o Claude só as linhas do erro. Peça uma correção em um novo PR. Se o deploy falhar antes de publicar, a última versão publicada continua atendendo o site.
+
 ## Voltar atrás
 
 - **Desfazer no GitHub.** Abra o PR que causou o problema, clique em **Revert** e faça o merge do PR de reversão depois que o check ficar verde. Se houver conflito ou o botão estiver indisponível, peça ao Claude para abrir um PR que desfaça aquele PR específico, preservando as mudanças posteriores. [Reverter um PR](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/reverting-a-pull-request)
