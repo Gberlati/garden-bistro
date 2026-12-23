@@ -22,3 +22,23 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build:cloudflare
+
+  deploy:
+    name: Solicitar publicação no Cloudflare
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-latest
+    concurrency:
+      group: garden-bistro-production
+      cancel-in-progress: false
+    steps:
+      - name: Disparar build de produção
+        env:
+          DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$DEPLOY_HOOK" ]; then
+            echo "::error::Configure CLOUDFLARE_DEPLOY_HOOK no GitHub."
+            exit 1
+          fi
+          curl --silent --fail --max-time 30 --request POST "$DEPLOY_HOOK" |
+            jq --exit-status '.success == true' >/dev/null
