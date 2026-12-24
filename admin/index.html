@@ -7,7 +7,6 @@
     <meta name="robots" content="noindex" />
     <link rel="icon" href="../assets/images/garden-logo.jpg" />
     <link rel="stylesheet" href="styles.css" />
-    <script src="../vendor/lucide.min.js" defer></script>
     <script src="app.js" defer></script>
   </head>
   <body>
@@ -84,11 +83,11 @@
               <input name="serviceDate" type="date" required />
             </label>
             <label>
-              Estado do prato
+              Ao salvar
               <select name="publicationStatus">
-                <option value="published">Publicado</option>
-                <option value="draft">Rascunho</option>
-                <option value="soldout">Esgotado</option>
+                <option value="published">Publicar</option>
+                <option value="draft">Salvar rascunho</option>
+                <option value="soldout">Marcar esgotado</option>
               </select>
             </label>
           </div>
@@ -209,13 +208,9 @@
           </details>
 
           <div class="save-bar">
-            <button class="button ghost" type="button" data-save-draft>
-              <i data-lucide="file-pen-line"></i>
-              Rascunho
-            </button>
             <button class="button primary" type="submit">
               <i data-lucide="send"></i>
-              Publicar agora
+              Salvar alterações
             </button>
           </div>
         </form>
@@ -231,7 +226,7 @@
           </div>
           <img class="preview-image" data-preview-image alt="" hidden />
           <div class="whatsapp-preview">
-            <span>Mensagem WhatsApp</span>
+            <span>Mensagem para a lista</span>
             <p data-whatsapp-preview></p>
             <button class="button secondary" type="button" data-copy-whatsapp>
               <i data-lucide="copy"></i>

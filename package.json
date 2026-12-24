@@ -4,36 +4,23 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "dev": "npm run preview:cloudflare",
+    "build": "npm run build:cloudflare",
     "build:cloudflare": "node scripts/build-cloudflare.mjs",
     "preview:cloudflare": "npm run build:cloudflare && CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV=false wrangler dev",
     "deploy": "npm run build:cloudflare && CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV=false wrangler deploy",
-    "cf:typegen": "CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV=false wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
     "cf:db:local": "CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV=false wrangler d1 migrations apply DB --local",
     "cf:db:remote": "CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV=false wrangler d1 migrations apply DB --remote",
-    "dev:prototype": "node server.mjs",
     "typecheck": "tsc --noEmit",
-    "check": "node --check server.mjs && node --check site/script.js && node --check admin/app.js && npm run typecheck"
+    "check": "node --check site/script.js && node --check admin/app.js && node --test && npm run typecheck"
   },
   "dependencies": {
     "jose": "^6.2.4"
   },
   "devDependencies": {
-    "@supabase/ssr": "^0.12.0",
-    "@supabase/supabase-js": "^2.110.0",
-    "@types/node": "^26.1.0",
-    "@types/react": "^19.2.17",
-    "@types/react-dom": "^19.2.3",
-    "eslint": "^10.6.0",
-    "eslint-config-next": "^16.2.10",
     "lucide": "^1.26.0",
-    "lucide-react": "^1.23.0",
-    "next": "^16.2.10",
-    "react": "^19.2.7",
-    "react-dom": "^19.2.7",
     "typescript": "^6.0.3",
-    "wrangler": "^4.114.0"
+    "wrangler": "^4.114.0",
+    "@cloudflare/workers-types": "5.20260722.1"
   }
 }

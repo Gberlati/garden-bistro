@@ -21,9 +21,7 @@ const contentForm = document.querySelector("[data-content-form]");
 const toast = document.querySelector("[data-toast]");
 
 function todayValue() {
-  const date = new Date();
-  date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
-  return date.toISOString().slice(0, 10);
+  return new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Sao_Paulo" }).format(new Date());
 }
 
 function money(value) {
@@ -43,9 +41,6 @@ function showToast(message) {
   }, 2600);
 }
 
-function refreshIcons() {
-  if (window.lucide) window.lucide.createIcons();
-}
 
 async function api(path, options = {}) {
   const isJsonBody = typeof options.body === "string";
@@ -97,7 +92,7 @@ function fillForm() {
   const settings = content.settings || {};
   const operation = content.operation || {};
 
-  setFormValue("serviceDate", todayValue());
+  setFormValue("serviceDate", menu.serviceDate || todayValue());
   setFormValue("publicationStatus", menu.publicationStatus || "published");
   setFormValue("title", menu.title || "Prato do dia");
   setFormValue("description", menu.description || "");
@@ -204,7 +199,12 @@ function buildWhatsappMessage(content = collectContent(formValue("publicationSta
   const menu = content.dailyMenu || {};
   const price = money(menu.price || content.settings?.lunchPrice || 40);
   const lemonade = money(menu.lemonadePrice || content.settings?.lemonadePrice || 43);
-  return `Olá, Garden! Quero reservar o almoço de hoje. Vi no site: ${menu.title || "prato do dia"}. Almoço ${price} ou almoço com limonada ${lemonade}.`;
+  const link = new URL("../", location.href).href;
+  if (menu.publicationStatus === "draft" || menu.serviceDate !== todayValue()) return "Consulte o próximo almoço do Garden Bistrô em " + link;
+  if (content.operation.status === "closed") return "Hoje o Garden está fechado. Próximo atendimento em " + link;
+  if (menu.publicationStatus === "soldout") return "O prato de hoje esgotou. Acompanhe o próximo almoço em " + link;
+  return ["Garden Bistrô · " + menu.serviceDate.split("-").reverse().join("/"), menu.title, menu.description, timeLabel(menu.serviceStart, menu.serviceEnd),
+    price + " ou " + lemonade + " com limonada.", "Consulte a disponibilidade em " + link].join("\n");
 }
 
 function renderPreview() {
@@ -215,7 +215,10 @@ function renderPreview() {
   document.querySelector("[data-summary-price]").textContent = `${money(menu.price)} · ${money(menu.lemonadePrice)} com limonada`;
   document.querySelector("[data-summary-hours]").textContent = timeLabel(menu.serviceStart, menu.serviceEnd);
   document.querySelector("[data-preview-title]").textContent = menu.title || "Prato do dia";
-  document.querySelector("[data-preview-status]").textContent = statusLabels[state.status] || statusLabels.consult;
+  document.querySelector("[data-preview-status]").textContent =
+    menu.publicationStatus === "draft" ? "Rascunho" :
+    menu.serviceDate !== todayValue() ? "Fora da data de hoje" :
+    menu.publicationStatus === "soldout" ? "Esgotado" : statusLabels[state.status];
   document.querySelector("[data-preview-description]").textContent = menu.description || "";
   document.querySelector("[data-preview-price]").textContent = money(menu.price);
   document.querySelector("[data-preview-lemonade]").textContent = `${money(menu.lemonadePrice)} com limonada`;
@@ -304,7 +307,7 @@ async function saveContent(publicationStatus) {
     state.selectedPhoto = null;
     fillForm();
     renderPreview();
-    showToast(publicationStatus === "draft" ? "Rascunho salvo" : "Publicado");
+    showToast({ draft: "Rascunho salvo", soldout: "Prato esgotado", published: "Publicado" }[publicationStatus]);
   } catch (error) {
     showToast(error.message);
   } finally {
@@ -331,15 +334,13 @@ contentForm.addEventListener("change", renderPreview);
 
 contentForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  saveContent("published");
+  saveContent(formValue("publicationStatus"));
 });
 
-document.querySelector("[data-save-draft]").addEventListener("click", () => {
-  saveContent("draft");
-});
 
 document.querySelector("[data-duplicate-today]").addEventListener("click", () => {
   setFormValue("serviceDate", todayValue());
+  setFormValue("publicationStatus", "published");
   renderPreview();
   showToast("Data ajustada para hoje");
 });
@@ -372,7 +373,7 @@ document.querySelector("[data-copy-whatsapp]").addEventListener("click", async (
 });
 
 document.addEventListener("DOMContentLoaded", () => {
-  refreshIcons();
+
   initSession().catch((error) => {
     showToast(error.message);
   });

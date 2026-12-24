@@ -1,5 +1,13 @@
 import { createRemoteJWKSet, jwtVerify } from "jose";
 
+interface CloudflareEnv {
+  GARDEN_MEDIA: R2Bucket;
+  DB: D1Database;
+  ASSETS: Fetcher;
+  CF_ACCESS_TEAM_DOMAIN?: string;
+  CF_ACCESS_AUD?: string;
+}
+
 type AccessIdentity = {
   email: string;
 };
@@ -284,6 +292,11 @@ async function handleApi(request: Request, env: CloudflareEnv) {
 
   if (pathname === "/api/content" && request.method === "GET") {
     const content = await readContent(request, env);
+    // Keep unpublished dishes and private notices inside the admin API.
+    if (content.dailyMenu?.publicationStatus === "draft") {
+      content.dailyMenu = { publicationStatus: "draft" };
+    }
+    if (!content.operation?.noticePublic) content.operation = { status: content.operation?.status };
     return json(content);
   }
 
@@ -322,7 +335,7 @@ export default {
     try {
       if (url.pathname === BASE_PATH) {
         url.pathname = `${BASE_PATH}/`;
-        return Response.redirect(url, 308);
+        return Response.redirect(url.href, 308);
       }
       if (pathname.startsWith("/api/") || pathname.startsWith("/admin/api/")) {
         return handleApi(request, env);

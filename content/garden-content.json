@@ -12,19 +12,19 @@
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Garden%20bistr%C3%B4%20vegano&query_place_id=ChIJzZnu7W_V2JQRBJ3x8InMZ_w",
     "googleMapsEmbed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3562.7848105099765!2d-48.68390352402288!3d-26.751242286477545!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94d8d56fedee99cd%3A0xfc67cc89f0f19d04!2sGarden%20bistr%C3%B4%20vegano!5e0!3m2!1ses!2sar!4v1783220042883!5m2!1ses!2sar",
     "seoTitle": "Garden Bistrô Vegano | Balneário Piçarras",
-    "seoDescription": "Bistrô vegano com prato do dia no almoço: R$40, ou R$43 com limonada. Reservas pelo WhatsApp em Balneário Piçarras.",
+    "seoDescription": "Cozinha 100% vegana em Balneário Piçarras. Consulte o prato do dia, reserve o almoço ou combine um evento com o chef.",
     "englishEnabled": false
   },
   "operation": {
-    "status": "open",
+    "status": "consult",
     "noticeType": "normal",
-    "noticeText": "Quando a cozinha não abre ou muda a operação, o aviso sai hoje pelos stories do Instagram.",
-    "noticePublic": true
+    "noticeText": "",
+    "noticePublic": false
   },
   "dailyMenu": {
-    "serviceDate": "2026-07-05",
-    "title": "Prato do dia",
-    "description": "Bife de proteína de soja e lentilha germinada grelhado, finalizado com chimichurri caseiro. Arroz salteado com legumes, feijão carioca com especiarias, farofa caseira e saladinha com gergelim tostado.",
+    "serviceDate": "",
+    "title": "Tofu ao molho de laranja",
+    "description": "Tofu ao molho de laranja à moda japonesa, brócolis e couve-flor salteados, lentilha da casa, arroz branco e salada de alface, tomate, cebola-roxa e cenoura.",
     "imageUrl": "",
     "imageAlt": "Prato do dia do Garden Bistrô",
     "price": 40,
@@ -32,7 +32,7 @@
     "serviceStart": "12:00",
     "serviceEnd": "14:30",
     "deliveryStatus": "consult",
-    "publicationStatus": "published"
+    "publicationStatus": "draft"
   },
   "offerings": {
     "frozen": {
@@ -41,13 +41,6 @@
       "title": "Congelados veganos",
       "body": "Opções para ter comida vegetal pronta em casa, conforme disponibilidade da cozinha.",
       "whatsappMessage": "Olá, Garden! Quero consultar a lista de congelados veganos disponíveis."
-    },
-    "sandwiches": {
-      "enabled": true,
-      "availability": "events",
-      "title": "Sandubas veganos",
-      "body": "Pães, hambúrgueres e recheios autorais para experiências especiais.",
-      "whatsappMessage": "Olá, Garden! Vim pelo site e gostaria de falar com vocês."
     },
     "special": {
       "enabled": true,
